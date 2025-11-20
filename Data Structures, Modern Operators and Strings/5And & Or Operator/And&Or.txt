@@ -1,0 +1,95 @@
+- Short circuting
+
+There are three properties of logical operators 
+    - They can use any data type.
+    - They return any data type.
+    - They can be used in something called short circuit evaluation
+
+- Logical OR operator
+    The OR operator will always return the first turthy value in an expression when we shortcircuit it.
+        console.log(3 || "hello")
+        The output here would be 3 as the first truthy value that JS encounters is 3.
+    Console.log(undefined || 0 || '' || 'Hello' || 23 || null)
+    Here the output would be hello since it is the first truthy value in the expression.
+
+- Let's assume there is a requirement to set a default value incase the value for it doesn't exist.
+    let guests;
+    
+    const guests1 = guests ? guests : 10
+
+    Here, what we are essentially doing is that we are checking if the guests exist and if it's not present then we assign 10 as 
+    default value to the guests1 variable.
+
+    We can do this easily using the OR short circuting.
+    
+    const guest2 = guests || 10;
+
+    What happens here is that since the first truthy value is assigned to guest2 we are mimicking the expression above.
+
+- Logical & operator.
+    The Logical & operator works exactly opposite to logical OR operator. The AND operator short circuits when the first value is falsy 
+    and returns it without going further.
+
+    Let's look at a pratical example here,
+        if(restaurant.orderPizza){
+            restaurant.orderPizaa("mushrooms");
+        }
+    
+    We are basically checking if the method exists in the object and only then calling it. We can simply use the & operator to write this
+    in a better way.
+        restaurant.orderPizaa && restaurant.orderPizza("mushroom")
+    Now, this will only call the method if it exists.
+
+- In Summary, The OR operator will return the first truthy value and the last value if all of the elements in the expression are 
+  falsy and the AND operator will return the first falsy value or the last value if all the elememts are truthy.
+
+
+Nullish Coalescing operator.
+
+    let guests = 0;
+    const guests1 = guests || 10;
+
+    Ideally we would expect the value to be 0 here since there can be no guests but since 0 is considered as a falsy value JS assigns
+    10 to the variable.
+
+    We can actually correct this by using nullish coalescing operator.
+
+    const guestCorrect = guests ?? 10;
+
+    Now, we get the real value that is assigned to the guests variable. This simply works because nullish coalescing operator works 
+    with the idea of nullish values instead of falsy values. Nullish values are null or undefined and it does not include 0 or ''.
+
+Logical Assignment operators
+
+1. Let's assume there are two objects.
+    const rest1 = {
+        name:'capri',
+        numGuest:'20'
+    }
+
+    const rest2 = {
+        name:'La piazza',
+        owner:'Giovanni Rossi'
+    }
+
+    Now, we can use the OR operator to assign value of number of guests to these objects.
+    
+    rest1.numGuest = rest1.numGuest || 10;
+    rest2.numGuest = rest2.numGuest || 10;
+
+    There is a more concise way of doing the assignment above and that is a part of the logical assignment operator
+
+    rest1.numGuest ||= 10;
+    rest2.numGuest ||= 10;
+
+    Both of them will yield the same result!
+
+    The same can be used for nullish operator as well
+
+    rest1.numGuest ??= 10;
+    rest2.numGuest ??= 10;
+
+    The same can be extended to the AND operator as well.
+
+    rest1.owner &&= '<ANONYMOUS>'
+    rest2.owner &&= '<ANONYMOUS'

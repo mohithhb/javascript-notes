@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strings 1</title>
+  </head>
+  <body>
+    <h1>Working With Strings 1</h1>
+    <script>
+      /*
+            Strings are very useful in JavaScript. We use strings all the time to perform various operations.
+      */
+      /*
+        1. We can Read a particular character of a string using the same method that we use to read position of an element
+           in an array.
+      */
+      const airPlane = "TAP air Portugal";
+      const plane = "A320";
+      console.log(plane[0]); // ==> 'A'
+      console.log(plane[1]); // ==> '3' Note : This is a string and can be converted into a number if required.
+      console.log("HELLO"[0]); // If required we can directly find out a particular character of an actual string.
+
+      /* We can use the length property to figure out the length of the string */
+      console.log(airPlane.length);
+      console.log(plane.length);
+      console.log("HELLOWORLD".length); // We can do it directly on a string
+
+      /* METHODS ON STRINGS */
+      /* Some of the Methods on strings are similar to that of arrays methods */
+      /* INDEXOF - This method returns the position of the character or an entire string in a group of strings */
+      console.log(airPlane.indexOf("r")); // ==> 6  ==> This always returns the first occurance of the character
+      console.log(airPlane.lastIndexOf("r")); // ==> 10 ==> This returns the position of the last occurance of this character
+      console.log(airPlane.indexOf("air")); // ==> 3 ==> We can also pass the entire string to find out the position where it starts.
+      /* The characters or the strings that we pass here are case sensitive and incase we search for a element that's not present
+         then it returns -1.
+      */
+
+      /* SLICE METHOD */
+      /* The indexes that we get out of the index method can be used in the slice method. The slice method Helps us to extract a
+         part of the string and the slice method accepts indexes as the arguments.
+      */
+      console.log(airPlane.slice(4));
+      /*
+        The output of the line above is air Portugal. The first argument is the one from where the slicing starts. We should also keep
+        in mind that strings are zero based.
+
+        The String that we get out of the slicing method is called the substring. This also does not change the actual string as it is
+        impossible to mutate the original string as it's a primitive.
+
+        The slice method always returns a new string.
+      */
+
+      /* Specifying the last index */
+      /* We can also specify the last index or till where we want to slice a particular string. */
+      console.log(airPlane.slice(4, 7)); // O/P : air
+      /* Here, we notice that the last index is not included in the substring and this is important. If we want to get the length of
+         the substring then we subtract the last index by the first index.
+      */
+
+      /* How to Extract Substrings when we don't know the length of the actual string */
+      /* When we want to extract a substring but we don't know the length of the actual string we can make use of indexOf methods.
+         In the actual string we notice that the first word starts from 0 and ends with a space so we can use the indexOf method
+         to get the first occurance of the space.
+      */
+      console.log(airPlane.slice(0, airPlane.indexOf(" ")));
+      /* Now, if we want to get the last word in a string then we can use the lastIndexOf to get the last occurance of the space. */
+      console.log(airPlane.slice(airPlane.lastIndexOf(" ") + 1));
+
+      /* More On SLICE METHODS */
+      /* We can also use negative numbers as the arguments and it will basically start slicing from the end */
+      console.log(airPlane.slice(-1));
+      /* We can use the negative number as the final index as well */
+      console.log(airPlane.slice(0, -1)); // This will basically cut of the last letter
+
+      /*
+        Write a function to check if the seat recieved is a middle seat or not
+      */
+      const checkMiddleSeat = function (seat) {
+        let seatCheck = seat.slice(-1);
+        if (seatCheck === "B" || seatCheck === "E") {
+          console.log("You have been alotted a middle seat");
+        }
+      };
+      checkMiddleSeat("11B");
+      checkMiddleSeat("23C");
+      checkMiddleSeat("13E");
+      checkMiddleSeat("14C");
+
+      /* Although strings are primitive one wonders how we can call methods on them. Basically JS behind the scenes convert the
+         primitive string into string object and on that is where the methods are called. This process is called as boxing where JS
+         puts the string into a box and on which these methods are called.
+
+         All string methods return primitives even when the methods are called on a string object.
+      */
+    </script>
+  </body>
+</html>

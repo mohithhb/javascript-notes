@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enhanced Object Literals</title>
+  </head>
+  <body>
+    <script>
+      // Object 1
+      const openingHours = {
+        thu: {
+          open: 12,
+          close: 12,
+        },
+        fri: {
+          open: 7,
+          close: 7,
+        },
+        sat: {
+          open: 6,
+          close: 18,
+        },
+      };
+
+      // Main Object
+      const restaurant1 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+
+        order: function (starterIndex, mainIndex) {
+          return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+        },
+      };
+
+      /*
+        1. If there is a requirement to have the opening hours object in the restaurant object then before ES6 we had to mention an
+        explicit property and map the object against the propery as shown below.
+      */
+      const restaurant2 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        openingHours: openingHours,
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+
+        order: function (starterIndex, mainIndex) {
+          return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+        },
+      };
+      console.log(restaurant2);
+
+      /*
+        2. From ES6 this has been enhanced, And we just mention the object name that will suffice. The issue with the old way of writing
+           is that sometimes the property name and the name of the object being added maybe same. So we can avoid this by following the
+           new way as shown below.
+      */
+      const restaurant3 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        // ES6 Feature
+        openingHours,
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+
+        order: function (starterIndex, mainIndex) {
+          return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+        },
+      };
+      console.log(restaurant3);
+
+      /*
+        3. In ES6 there is no need to create a property and set it to a function expression. We can directly write the method. Although
+           it is intiuative to have the function word in the object this way is much easier to write the methods as shown below.
+      */
+      const restaurant4 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        // ES6 Feature
+        openingHours,
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+
+        // ES6 Method feature
+        order(starterIndex, mainIndex) {
+          return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+        },
+      };
+      console.log(restaurant4.order(3, 2));
+
+      /*
+        4. We can now actually compute (calculate) the property name rather than writing it manually.
+      */
+      const weekdays = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
+      const openingHours2 = {
+        [weekdays[3]]: {
+          open: 12,
+          close: 12,
+        },
+        fri: {
+          open: 7,
+          close: 7,
+        },
+        [`day-${2 + 4}`]: {
+          open: 6,
+          close: 18,
+        },
+      };
+      console.log(openingHours2);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice</title>
+  </head>
+  <body>
+    <script>
+      let arr = [9, 8, 7];
+      let newArr = [1, 2, ...arr];
+
+      function sum(x, y, z) {
+        return x + y + z;
+      }
+
+      console.log(sum(...arr));
+
+      const str = "Hello";
+      const newStr = [...str];
+      console.log(newStr);
+
+      const obj = {
+        a: 10,
+        b: 20,
+        c: 30,
+      };
+
+      const newObj = { e: 40, ...obj, f: 50 };
+      console.log(newObj);
+
+      // Creating shallow copies of objects
+      const newObjCopy = { ...newObj };
+      console.log(newObjCopy);
+
+      // Merge two arrays
+
+      const newArr1 = [...arr, ...newArr];
+      console.log(newArr1);
+
+      // Spread operator
+
+      const arr2 = [1, 2, ...[2, 4, 5]];
+      console.log(arr2);
+
+      const [a, b, ...others] = [1, 2, 3, 4, 5];
+
+      console.log(others);
+
+      // rest operator for objects
+      const openingHours = {
+        Mon: {
+          open: 11,
+          close: 23,
+        },
+        Tue: {
+          open: 12,
+          close: 24,
+        },
+        Fri: {
+          open: 20,
+          close: 30,
+        },
+      };
+
+      const { Fri, ...otherdays } = openingHours;
+
+      console.log(otherdays);
+
+      // spread and rest operator in a function
+      let n = [2, 3, 4, 5, 67, 7];
+
+      // This is rest parameter
+      function sum(...n) {
+        console.log(n);
+      }
+
+      sum(...n); // This is spread operator
+    </script>
+  </body>
+</html>

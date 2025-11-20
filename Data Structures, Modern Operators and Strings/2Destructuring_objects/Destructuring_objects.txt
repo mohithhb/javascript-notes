@@ -1,0 +1,121 @@
+Q. How do we destructure objects?
+A. We use the {} braces to destructure objects since we use the same to create them. All we have to do is provide variable names that 
+   match with the property name that we want to retrieve.
+    const restaurant1 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+        openingHours:{
+          Mon:{
+            open:11,
+            close:23
+          }
+          Tue:{
+            open:12,
+            close:24
+          }
+          Fri:{
+            open:20,
+            close:30
+          }
+        }
+
+        order: function (starterIndex, mainIndex) {
+          return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+        },
+      };
+    
+    We should always define the property names that we would want to destructure and only then JS will know what we are trying to achieve.
+      const {name,openingHours,mainMenu} = restaurant1;
+    Now, if we notice here we don't have to maintain the order in which we destructure. But we will have to match it with the property names.
+
+Q. What if we want the variable names to be different from the property names?
+A. const {openingHours:hours,name:restaurantName,categories:tags} = restaurant1;
+   console.log(hours,restaurantName,tags)
+
+   What we are doing here is that we are changing the variable names into what we want. We can do so by adding the name that we want 
+   after a semi-colon against the property names.
+
+Q. How do we give default values to the variables we unpack?
+A. There are many cases in which we give default values to variables when we unpack them. This is very useful when we try to read
+   values from an API or values that we are not sure if they exist. This will help us from avoiding the undefined error.
+      const {menu = [],starterMenu : starters = []} = restaurant1;
+      Note : We have actually combined the syntax for providing new name for variable and adding a default value.
+
+Q. How do we mutate variables in object?
+A. Let's assume there are two variables.
+      let a = 10;
+      leb b = 23;
+      const obj = {a:23,b:7,c:10}
+
+      Now, in order to mutate the variables a & b we do this.
+        {a,b} = obj
+      But as soon as we do this we run into a syntax error as we are wrapping up the variables a & b and since JS treats {} as a code block
+      it will allow nothing to be assigned to a code block. So we wrap up the whole thing into parenthisis.
+        ({a,b} = obj)
+      Now, if we console these values it will work fine.
+        console.log(a,b)
+
+Q. How do we work with nested objects?
+A. Let's assume we will have to destructure the friday's opening and closing hours from the object above. We do it like this.
+      const {fri : {open:o,close:c}} = restaurant1;
+
+Q. What is the real world use case of destructuring?
+A. Sometimes in JS there's a lot of parameters that is given to a function and it is difficult to keep a track of the order of 
+   these parameters for someone who is using the function. So instead of defining the parameters manually we can just pass the 
+   object into function as an argument and the function will immediately destructure the object.
+              const restaurant1 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+        openingHours: {
+          Mon: {
+            open: 11,
+            close: 23,
+          },
+          Tue: {
+            open: 12,
+            close: 24,
+          },
+          Fri: {
+            open: 20,
+            close: 30,
+          },
+        },
+
+        order: function (starterIndex, mainIndex) {
+          return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+        },
+
+        delivery: function ({ time, address, startermenu, mainmenu }) {
+          console.log(
+            `order recieved ${this.starterMenu[startermenu]} and ${this.mainMenu[mainmenu]} will be delivered at ${time}
+            to ${address}`
+          );
+        },
+      };
+
+      // Real World use case
+      restaurant1.delivery({
+        time: "20:30",
+        address: "Bangalore",
+        startermenu: 1,
+        mainmenu: 2,
+      });
+
+      We are destructuring all the variables on the fly and we can use it to change the data and return it. The order in which the properties
+      are called need not match the order in which we destructure so this is very useful when we make API calls.

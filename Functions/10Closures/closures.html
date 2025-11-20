@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closures</title>
+  </head>
+  <body>
+    <h2>Closures</h2>
+    <script>
+      /* CLOSURES IN JS */
+      /* To begin with, Closures are not a feature we can manually define like a new function or a data structure rather closure is
+         something that occurs on it's own. We just need to recognize those situations.
+      */
+      /* Let's define a function that will help us understand closures */
+      const secureBooking = function () {
+        let passengerCount = 0;
+
+        return function () {
+          passengerCount++;
+          console.log(`${passengerCount} passengers`);
+        };
+      };
+
+      const booker = secureBooking();
+      /* As soon as the secure booking function is executed the following happens in the background */
+      /* 
+        - The secure booking function is added onto the call stack 
+        - Each function will have it's own variable environment and the passenger count variable would be present in that environment.
+        - The function will also have access to the variables in it's scope chain.
+
+        We have to notice that once the function is done excecuting only the execution context is removed out of the call stack 
+        whereas the variable is still stored in the memory heap.
+      */
+      /* Now, let's call the booker function and check the results */
+      booker(); // 1 passengers
+      booker(); // 2 passengers
+      booker(); // 3 passengers
+
+      /* Now, one might be wondering as to how the booker function is being able to increment a variable that's in the variable 
+         environment of a function that is already moved out of the exceution context. This happens because of closure.
+
+         If we notice now the booker function is a function that is present in the global context but still it's able to access 
+         the variable that was created when the whole function was created. Basically the function rememebers the variable that 
+         was present in it's birth place.
+
+         We do know that the garbage collector would remove all the variables once the execution context is popped off the call 
+         stack but closures are an exception. Because of the closure the variable moved to heap and could not be garbage collected.
+      */
+
+      /* What happens when we run the Booker function ? */
+      /*
+        1. As soon as we run the booker function a new execution context is created and added on top of the global execution context.
+        2. The variable enviroment of the booker function would be empty since there's no variables present in it.
+        3. The Booker scope is the child scope of the global scope.
+        4. Now, one might be wondering how the booker function would have access to passengercount variable even though it's not 
+           present in the scope chain.
+        5. Any function will always access to the variable environment of the execution context in which the function was created.
+        6. In case of booker function it was created or born in the execution context of secure booking so it will get access to the
+           variable enviroment of the secure booking function.
+      */
+
+      /* CLOSURE */
+      /* A function always has access to the variable enviroment of the execution context in which it was created even after that 
+         execution context is gone.
+
+         CLOSURE is basically the VE attached to the function, exactly as it was at the time and place the function was created.
+
+         These variables present in the VE will always be with the functions and the function can retain the connection to these
+         variables through the closure.
+      */
+    </script>
+  </body>
+</html>

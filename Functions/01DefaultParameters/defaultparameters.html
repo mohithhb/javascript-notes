@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Default Parameters</title>
+  </head>
+  <body>
+    <script>
+      /* Some times it is good to have default parameters in case we don't want to change them manually */
+      /* We are creating an object and we are pushing it to the array in this function */
+      const bookings = [];
+      const createBooking = function (flightNum, numPassengers, price) {
+        const booking = {
+          flightNum,
+          numPassengers,
+          price,
+        };
+        console.log(booking);
+        bookings.push(booking);
+      };
+
+      createBooking("LH123"); // {flightNum: "LH123",numPassengers: undefined,price: undefined}
+      /* If we notice this function call since we did not specify arguments for the numPasengers and price parameter we
+         end up getting undefined. 
+         Let's try using ES5 way of setting default parameters.
+      */
+      const bookings2 = [];
+      const createBooking2 = function (flightNum, numPassengers, price) {
+        numPassengers = numPassengers || 1;
+        price = price || 199;
+
+        const booking = {
+          flightNum,
+          numPassengers,
+          price,
+        };
+        console.log(booking);
+        bookings.push(booking);
+      };
+
+      createBooking2("LH123"); //{flightNum: 'LH123', numPassengers: 1, price: 199}
+      /* Now, if we notice that we find the default values that we have set in the function but this process gets tedious 
+         if there are a lot of parameters.
+      */
+
+      /* Latest way of setting default parameters */
+      const bookings3 = [];
+      const createBooking3 = function (
+        flightNum,
+        numPassengers = 5,
+        price = 299
+      ) {
+        const booking = {
+          flightNum,
+          numPassengers,
+          price,
+        };
+        console.log(booking);
+        bookings.push(booking);
+      };
+
+      createBooking3("LH123"); // {flightNum: 'LH123', numPassengers: 5, price: 299}
+      /* This way of setting default parameters is much more easier and has other advantages as well 
+            1. We can set the value using any expression.
+      */
+      const bookings4 = [];
+      const createBooking4 = function (
+        flightNum,
+        numPassengers = 5,
+        price = 299 * 2
+      ) {
+        const booking = {
+          flightNum,
+          numPassengers,
+          price,
+        };
+        console.log(booking);
+        bookings.push(booking);
+      };
+
+      createBooking4("LH123"); // {flightNum: 'LH123', numPassengers: 5, price: 598} -> Here the value of price is derived by the expresion.
+
+      /* 2.  We can also use other parameters mentioned to derive the value */
+      const bookings5 = [];
+      const createBooking5 = function (
+        flightNum,
+        numPassengers = 5,
+        price = 299 * numPassengers
+      ) {
+        const booking = {
+          flightNum,
+          numPassengers,
+          price,
+        };
+        console.log(booking);
+        bookings.push(booking);
+      };
+
+      createBooking5("LH123"); // {flightNum: 'LH123', numPassengers: 5, price: 1495}
+      /* We should always know that the parameters that we are using to derive a value has to be defined before we use them */
+      /* We cannot skip arguments when we call a function 
+         createBooking5("A320", 120);
+         JS always maps the second argument to the second paramater and incase we want to leave an argument then we can do something
+         like this
+         createBooking5("A320",undefined,120);
+      */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functions Returning Functions</title>
+  </head>
+  <body>
+    <script>
+      /* There are situations in which we would want functions to return other functions */
+      /* Let's take an example below to see how function returning other functions will work */
+      const greet = (greeting) => (name) => console.log(`${greeting} ${name}`);
+      greet("Hello")("Mohith");
+      /* We can notice here that the greet function is returning another function and this is inturn logging the greeting 
+         and the name to the console.
+      */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closure Examples</title>
+  </head>
+  <body>
+    <script>
+      /* Closures don't always need us to return a function from a function. here's some examples */
+      /* Let's define a variable in the global scope */
+      let f;
+
+      const g = function () {
+        const a = 23;
+        f = function () {
+          console.log(a * 2);
+        };
+      };
+
+      g();
+      f(); // 46
+      console.dir(f); // This line outputs the list of the object properties and this case helps us to find the scope
+
+      /* Now, if we notice that the variable f is defined in the global scope and it's reassigned a function expression inside 
+         the function g and it still logs the value of 46 to the console. This happens because although the variable is defined outside
+         but once the function expression is created inside the g function the function expression assigned to f will form a closure
+         along with the variable environment of the g function. There the value 46 is logged into the console.
+      */
+
+      /* Now let's create another function and reassign the variable f with another function call */
+      const h = function () {
+        const b = 777;
+        f = function () {
+          console.log(b * 2);
+        };
+      };
+
+      h();
+      f(); // 777
+
+      console.dir(f);
+      /* As soon as the new function is assigned to the variable f the closure it forms changes and the scope it has also changes.
+         Precisely the reason why the result of the function f() would be 777.
+      */
+
+      /* Example 2 */
+      const perGroup = 1000;
+
+      const boardPassengers = function (n, wait) {
+        const perGroup = n / 3;
+
+        setTimeout(function () {
+          console.log(`We are now boarding all the ${n} passengers`);
+          console.log(`There are 3 groups, each with ${perGroup} passengers`);
+        }, wait * 1000);
+
+        console.log(`Will start boarding in ${wait} seconds`);
+      };
+
+      boardPassengers(180, 3);
+
+      /*
+        We notice the following the function :
+        
+        - The timeout function execution only happens after the board passengers is popped of the call stack yet it will
+          still have access to all the variables present during the creation of the function.
+        - The Closures also have a priority. if we notice this function now there is a pergoup variable present outside the function
+          yet the value is taken from within the function where it was created. Only if this value is not present then the value
+          in the variable outside would be considred.
+        - The console present outside the set time out function would be executed first since setTimeOut is a async operation.
+
+      */
+    </script>
+  </body>
+</html>

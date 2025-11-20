@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Rest operator example
+      let [a, b, ...others] = [1, 2, 3, 4, 5];
+      console.log(a, b, others);
+
+      // Rest operator should always be at the end and should always occur only once.
+
+      // Rest operator for objects
+      let openingHours = {
+        Mon: {
+          open: 11,
+          close: 23,
+        },
+        Tue: {
+          open: 12,
+          close: 24,
+        },
+        Fri: {
+          open: 20,
+          close: 30,
+        },
+      };
+
+      const { Fri, ...otherdays } = openingHours;
+      console.log(Fri, otherdays);
+
+      // This is how we used spread operator worked for functions
+      function sum(a, b, c) {
+        console.log(a + b + c);
+      }
+
+      let arr = [2, 3, 4];
+      sum(...arr);
+
+      // Function to add numbers
+      function sumNum(...numbers) {
+        let sum = 0;
+        for (let i = 0; i < numbers.length; i++) {
+          sum = sum + numbers[i];
+        }
+        console.log(sum);
+      }
+
+      sumNum(2, 3);
+      sumNum(3, 4, 5, 6, 7);
+      sumNum(2, 21, 211, 121, 112, 112, 121);
+
+      // Using spread and Rest operator together
+      let arrNew = [2, 3, 4, 5, 6];
+      sumNum(...arrNew);
+
+      // Using Rest parameters in object
+      function orderPizza(mainIngredient, ...otherIngridients) {
+        console.log(mainIngredient, otherIngridients);
+      }
+
+      orderPizza("Mushroom", "cheese", "spinach");
+      orderPizza("Olives");
+    </script>
+  </body>
+</html>

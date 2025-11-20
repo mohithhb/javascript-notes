@@ -1,0 +1,35 @@
+For Of Loop - array
+
+- There is a general for loop in which we initialize a variable and use a counter to iterated over the array items. ES6 has introduced
+  a new way of looping called as for of loop in which we loop over items as follows.
+    
+    const a = ["item1","item2","item3","item4","item5","item6","item7"];
+
+- Traditional Way
+      for (let i = 0; i < a.length; i++) {
+        console.log(a[i]);
+      }
+
+- New Way
+  for (const item of a){
+    console.log(item);
+  }
+
+- In the for-of loop we need not worry about the counters and initializing new variables and hence it becomes easier for us to work 
+  around arrays.
+
+- Now, Let's assume there's a requirement to get the index of the element while using the for-of loop. Then we will have to make use
+  of the entries method on the array.
+    
+    for(const item of a.entries()){
+        console.log(item);
+    }
+
+- What is the entries method used for?
+  The entries() method of Array instances returns a new array iterator object that 
+  contains the key/value pairs for each index in the array.
+
+- Since we have learnt array destructuring we can make use of it to create a nice menu using the for of loop.
+    for(const [i,el] of a.entries()){
+        console.log(`${i+1}`:${el});
+    }

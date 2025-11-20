@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call And Apply Method</title>
+  </head>
+  <body>
+    <h1>The Call And Apply Method</h1>
+    <script>
+      /* The Call And Apply Methods */
+      /* Let's create an object and add some properties and methods to it*/
+      const lufthansa = {
+        airline: "Lufthansa",
+        iataCode: "LH",
+        bookings: [],
+        book(flighNum, name) {
+          console.log(
+            `${name} booked a seat on ${this.airline} flight ${this.iataCode}${flighNum}`
+          );
+          this.bookings.push({
+            flight: `${this.iataCode}${flighNum}`,
+            name,
+          });
+        },
+      };
+
+      /* Now let's call the booking method by passing some arguments to it */
+      lufthansa.book(239, "Serena Williams");
+      lufthansa.book(234, "John Smith");
+
+      /* Now, let's create another airlines */
+      const eurowings = {
+        airline: "eurowings",
+        iataCode: "EH",
+        bookings: [],
+      };
+
+      /* Now, let's assume we want to take bookings for the eurowings airline but we copy and paste the book method from the previous 
+         airline then that would result in repetative code which is not desirable.
+      */
+      /* Rather than that we will take the method and store it in an external function and reuse that on all the airlines */
+      const book = lufthansa.book;
+      /* This is allowed because Javascript allows first class functions that can store functions as values */
+      /* Now let's try using this function to book a new flight */
+      //   book("23", "Harry Potter");
+      // Harry Potter booked a seat on undefined flight undefined23
+      /* We will get an error and undefined because since this is a regular function call the "this" keyword would point to 
+         undefined. This function is not a method now rather it's a normal function call.
+      */
+      /* The "This" keyword actually depends on how the function is actually called */
+
+      /* Solution */
+      /* Now in order to tell JS that we want to do a booking on lufthansa or eurowings airline we need to tell JS 
+         explicitly what the "this" keyword should be. Basically if we want to book a lufthansa then the "this" keyword
+         should point to lufthansa and if we want to book eurowings then the "this" keyword should point to eurowings.
+
+         There are three methods to do this in JS and they are call, apply and bind.
+      */
+      /* CALL METHOD */
+      /* Now, rather than calling the function directly we will use the call method on a function */
+      book.call(eurowings, 23, "Scalerlet"); // Scalerlet booked a seat on eurowings flight EH23
+      /* What we are essentially doing here is that we are explicitly telling what the "this" should point to by using the 
+         call method. 
+            - The first argument is to tell where the "this" method has to point to.
+            - The following arguments are the original arguments for the function.
+      */
+      /* Let's use the same for the lufthansa object */
+      book.call(lufthansa, 234, "Alvarez"); // Alvarez booked a seat on Lufthansa flight LH234
+
+      /* APPLY METHOD */
+      /* The apply method is very similar to the call method just that instead of passing individual agruments we pass an entire array.*/
+      const flightData = [234, "Jamie"];
+      book.apply(eurowings, flightData);
+      /* We are again setting what the "this" keyword has to point to by using this apply method 
+          - The first argument points to what the this keyword has to refer to.
+          - Second argument is an array that consists of all the data that has to be sent to the actual function
+      */
+      /* We tend to use less of apply method in modern Javascript because of spread operator.*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>First Class And Higher Order Functions</title>
+  </head>
+  <body>
+    <script>
+      /* First Class Functions */
+      /* In JS functions are treated as first class citizens which basically means that functions are treated as values.
+         Functions are another type of objects in JS and since objects are values functions are values too.
+
+         Since functions are treated as values in JS there are some important things one can do with this concept.
+
+         1. We can store functions in variables or properties like :
+            const add = (a,b) => a + b;
+            const count = {
+                value:23,
+                inc : function(){ this.value++; }
+            }
+         2. We can pass functions as arguments to other functions :
+            const greet = () => console.log('Hey There');
+            btnClose.addEventListener('click',greet);
+         3. We can return functions from another function.
+         4. We can call methods on functions
+            counter.inc.bind(someOtherObject);
+      */
+
+      /* Higher Order Functions */
+      /* Since JS has the provision for first class functions we can implement higher order functions 
+        
+         Higher order functions are simply functions that recieves another function as an argument, that returns a new function or both.
+
+         1. Function that recieves another function 
+            const greet = () => console.log('Hey There');
+            btnClose.addEventListener('click',greet);
+         
+         2. Function that returns another function
+            
+            function count(){
+                let counter = 0;
+                return function(){
+                    counter++;
+                }
+            }
+        
+         3. Call back functions are an example of higher order functions.
+      */
+    </script>
+  </body>
+</html>

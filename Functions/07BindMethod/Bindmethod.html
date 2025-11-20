@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bind Method</title>
+  </head>
+  <body>
+    <button class="buy">Buy New Plane</button>
+    <script>
+      /* BIND METHOD */
+      /* Just like the call method the bind method also helps us to set the "this" keyword for any function call.
+         The difference is that bind method does not immediately call the function instead it returns a new funct-
+         -ion where this keyword is bound. It is set to whatever value we pass into bind.
+      */
+      /* Let's create multiple airlines and book function */
+      /* Lufthansa */
+      const lufthansa = {
+        airline: "Lufthansa",
+        iataCode: "LH",
+        bookings: [],
+        book(flighNum, name) {
+          console.log(
+            `${name} booked a seat on ${this.airline} flight ${this.iataCode}${flighNum}`
+          );
+          this.bookings.push({
+            flight: `${this.iataCode}${flighNum}`,
+            name,
+          });
+        },
+      };
+      /* EuroWings */
+      const eurowings = {
+        airline: "eurowings",
+        iataCode: "EH",
+        bookings: [],
+      };
+      /* Swiss Airlines */
+      const swissairlines = {
+        airline: "swissairlines",
+        iataCode: "SW",
+        bookings: [],
+      };
+
+      const book = lufthansa.book;
+
+      const bookEW = book.bind(eurowings);
+      /* As defined earlier the bind method would not directly call the function rather it returns a function where the "this"
+         keyword now is always attached to the eurowings object.
+      */
+      bookEW(234, "Draco Malfoy"); // Draco Malfoy booked a seat on eurowings flight EH234
+      bookEW(232, "Matthew Mcnoaugey"); // Matthew Mcnoaugey booked a seat on eurowings flight EH232
+      console.log(eurowings); // {airline: 'eurowings', iataCode: 'EH', bookings: Array(2)} // {flight: 'EH234', name: 'Draco Malfoy'}
+      // {flight: 'EH232', name: 'Matthew Mcnoaugey'}
+      /* Now we can go ahead and do the same for all the airlines and create a booking method for all of them */
+      const bookLF = book.bind(lufthansa);
+      const bookSW = book.bind(swissairlines);
+
+      bookLF(234, "Jack Sparrow"); // Jack Sparrow booked a seat on Lufthansa flight LH234
+      bookSW(236, "Theo Walcott"); // Theo Walcott booked a seat on swissairlines flight SW236
+
+      /* We can go further and pass a flightNumber that will always be set to whatever we pass into the bind function */
+      bookEW234 = book.bind(eurowings, 234);
+      /* Now, in the statement above the function bookEW234 the "this" keyword is always set to eurowings and the flight
+         number is set to 234 always.
+      */
+      bookEW234("Ryan Babel"); // Ryan Babel booked a seat on eurowings flight EH234
+      bookEW234("Wayne Rooney"); // Wayne Rooney booked a seat on eurowings flight EH234
+      /* We could also go ahead define the passenger name but that's not advisable here.*/
+      /* This pattern of specifying arguments before hand is called as partial application. Partial applications basically means
+         part of the original arguments is already pre-defined.
+      */
+
+      /* With Event handlers */
+      /* Now, let us create a new property for lufthansa and set it to a value and also create a new method */
+      lufthansa.planes = 300;
+      lufthansa.buyPlanes = function () {
+        console.log(this);
+        this.planes++;
+        console.log(this.planes);
+      };
+
+      document
+        .querySelector(".buy")
+        .addEventListener("click", lufthansa.buyPlanes); // O/P => <button class="buy">Buy New Plane</button> NaN
+      /* If we notice the function here we are trying to log this and the planes property on the object but we end up
+         end up with the DOM Element and an NaN value. This is because this keyword now refers to the button element.
+         This again happens because in an eventHandler function the "This" keyword always refers to the element on which
+         the handler is attached to.
+
+         Here, in our case - lufthansa.buyPlanes is the handler function and the "this" keyword in it refers to the button element.
+         Again, we notice that the this keyword is always set dynamically.
+
+         Now in order to manually define the "this" keyword so that it points to the lufthansa object we need to use the bind method.
+      */
+      document
+        .querySelector(".buy")
+        .addEventListener("click", lufthansa.buyPlanes.bind(lufthansa)); // {airline: 'Lufthansa', iataCode: 'LH', bookings: Array(1), planes: 300, book: ƒ, …} 301
+      /* Now, the this keyword in the event handler refers to the lufthansa object since we have manually set it */
+
+      /* Partial Application */
+      /* Partial Application basically means presetting the parameters. In partial application we are not really that worried about
+         the this keyword.
+      */
+      /* Let's write a function to calculate tax */
+      const addTax = (rate, value) => value + value * rate;
+      console.log(addTax(0.1, 100));
+      /* Now, let's assume we need to calculate a particular form of tax i.e a tax who's rate is pre-defined so we can make use of
+         bind method here.
+      */
+      const addVat = addTax.bind(null, 0.23);
+      console.log(addVat(100));
+      /* If we notice the addVat function here it doesn't really matter what the "this" refers to since there is no requirement so
+         We set the first argument in the bind method to null.
+
+         Note : We should always keep in mind the order in which we pass the arguments.
+
+         Note 2 : Although this is possible to do this by setting the default parameters but we won't have a dedicated function to do it.
+      */
+      /* Challenge - Function returning function */
+      function addTaxNew(rate) {
+        return function (value) {
+          return value + value * rate;
+        };
+      }
+
+      const addVatNew = addTaxNew(0.23);
+      console.log(addVatNew(100));
+    </script>
+  </body>
+</html>

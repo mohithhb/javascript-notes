@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strings 2</title>
+  </head>
+  <body>
+    <h1>Working With Strings - 2</h1>
+    <script>
+      /* Converting Strings to uppercase and lowercase */
+      /* We can convert the strings to uppercase and lowercase */
+      const airPlane = "TAP air Portugal";
+      const plane = "A320";
+
+      /* To Convert the string to uppercase */
+      console.log(airPlane.toUpperCase());
+      /* To Convert the string to lowercase */
+      console.log(airPlane.toLowerCase());
+      /* We can also directly convert the string rather than storing it in a variable */
+      console.log("Hello".toUpperCase());
+      console.log("WORLD".toLowerCase());
+
+      /* Capitalization of the Strings */
+      const name = "hELLo"; // ====> Hello
+      const nameToLower = name.toLowerCase();
+      const nameFirstCharacter = name.toUpperCase()[0];
+      const actualName = nameFirstCharacter + nameToLower.slice(1);
+      console.log(actualName);
+
+      // Comparing Emails
+      const email = "hello@world.io";
+      const enteredEmail = "     HEllO@World.io \n";
+      const normalizedemail = enteredEmail.toLowerCase().trim();
+      console.log(email === normalizedemail);
+
+      // Replacing certain characters or entire words of a string
+      /* There are string methods that help us replace a character or the entire words in a string. We can use the replace method to 
+         replace the characters or the words that we need.
+
+         Note : The replace method will always replace the first occurance and incase we want to replace all the occurances in a string
+                Then we make use of the replaceAll method.
+      */
+      const priceGB = "277,87€";
+      const priceUS = priceGB.replace("€", "$").replace(",", ".");
+      console.log(priceUS);
+
+      /* We can also replace the entire words in a string */
+      const announcement =
+        "All passengers come to boarding door 23. Boarding door 23!";
+      console.log(announcement.replace("door", "gate")); // ====> All passengers come to boarding gate 23. Boarding door 23!
+      // Here we notice that replace method only replaces the first occurance. Incase we want to replace all occurances then we use
+      // replaceAll method
+      console.log(announcement.replaceAll("door", "gate")); // ====> All passengers come to boarding gate 23. Boarding gate 23!
+      // Note : The replace method is also case sensitive.
+      console.log(announcement.replaceAll("Door", "Gate"));
+
+      /* There are three more methods that return boolean value */
+      const planeNew = "Airbus A320neo";
+      console.log(planeNew.includes("A320"));
+      console.log(planeNew.startsWith("Air"));
+
+      if (planeNew.startsWith("Air") && planeNew.endsWith("neo")) {
+        console.log("Part of the new Airbus Family");
+      }
+
+      // Practice exercise
+      const checkBaggage = function (items) {
+        const baggage = items.toLowerCase();
+        if (baggage.includes("knife") || baggage.includes("gun")) {
+          console.log("You are not allowed on board");
+        } else {
+          console.log("Welcome Aboard");
+        }
+      };
+
+      checkBaggage("I have a Laptop, some Food and a pocket knife");
+      checkBaggage("Socks and camera");
+      checkBaggage("Got some snacks and a gun for protection");
+    </script>
+  </body>
+</html>

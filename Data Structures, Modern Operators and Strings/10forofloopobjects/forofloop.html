@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForOFLoopObjects</title>
+  </head>
+  <body>
+    <script>
+      /*
+            For of loop is a kind of loop that we can use to iterate over arrays which are iterable but we can also use it loop over
+            objects which are not iterable. We do this by using some methods on objects which can be considered as indirect way of
+            looping over the object.
+        */
+      const openingHours1 = {
+        Tue: {
+          open: 12,
+          close: 12,
+        },
+        Fri: {
+          open: 7,
+          close: 7,
+        },
+        Wed: {
+          open: 0,
+          close: 18,
+        },
+      };
+
+      /*
+        Now let's assume there is a requirement to log the keys of the object into the console. Then we make use of the object.keys()
+        method to log in to the console.
+
+        This method returns the arrays with the keys or the property names of the object
+      */
+      const properties = Object.keys(openingHours1);
+      console.log(properties);
+
+      let openStr = `We are open on ${properties.length} days`;
+
+      for (const day of Object.keys(openingHours1)) {
+        openStr += ` ${day},`;
+      }
+      console.log(openStr);
+
+      /*Now let's assume there is a requirement to log the values of the object into the console. Then we make use of the object.values()
+        method to log into the console.
+
+        This method returns an array with the values or the property values of the object
+      */
+
+      const values = Object.values(openingHours1);
+      console.log(values);
+
+      for (const day of Object.values(openingHours1)) {
+        console.log(day);
+      }
+
+      /* Now, if there is a requirement to loop over the entire object then we make use of object.entries() method. 
+         This method returns an array with all the entries in an object.
+      */
+
+      const entries = Object.entries(openingHours1);
+      console.log(entries);
+
+      for (const [key, { open, close }] of Object.entries(openingHours1)) {
+        console.log(`On ${key}, we open at ${open} and close at ${close}`);
+      }
+
+      /* Here the variable names can be anything. Here the method returns an array with each index containing an key value pair 
+         of the object.
+      */
+    </script>
+  </body>
+</html>

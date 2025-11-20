@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Optional Chaining</title>
+  </head>
+  <body>
+    <script>
+      const weekdays = ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"];
+      const openingHours1 = {
+        Tue: {
+          open: 12,
+          close: 12,
+        },
+        Fri: {
+          open: 7,
+          close: 7,
+        },
+        Wed: {
+          open: 0,
+          close: 18,
+        },
+
+        openHours(day) {
+          console.log(`The establishment is open on ${day}`);
+        },
+      };
+
+      /*
+        Now, Let's assume we have to log the data of Monday on the console from the object that we have above.
+        Then we do something Like this.
+            console.log(openingHours1.Mon);
+        JS would instantly log undefined to the console since there is no property called Mon in the object above.
+        Let's assume we have to log the opening hour for the Monday Object.
+            console.log(openingHours1.Mon.open)
+        This will though lead to an error as the property Mon only doesn't exist and we are trying to log opening hours for a property
+        that doesn't exist and this is something we try to do often when we read data from API.
+
+        In the traditional way we can add checks to avoid this problem by using if statements as shown below.
+            if(openingHours1 && openingHours1.Mon){
+                console.log(openingHours1.Mon.open);
+            }
+
+        This approach would work fine if there are one or two nested properties but if there are multiple optional properties are nested
+        then it would become very tedious to check if a certain property exists.
+
+        OPTIONAL CHAINING
+
+        In ES2020 a concept called optional chaining was introduced that helps us handle situations like this. We modify the statement
+        above as following.
+            console.log(openingHours1?.Mon?.open)
+        Here, Only if openingHours1 exists then the property Monday is accessed and only if Monday exists then the property open is accessed
+        or else JS will return a value of undefined instead of throwing an error.
+
+      */
+      console.log(openingHours1?.Mon?.open);
+
+      /*
+       We can also use optional chaining with Bracket notations. Let's try to log on which days the establishment is open using the
+       weekdays array
+      */
+
+      for (const day of weekdays) {
+        const open = openingHours1[day]?.open ?? "Closed";
+        console.log(`On ${day}, We are open at ${open}`);
+      }
+
+      /*
+        Here, in the example shown we are checking if the establishment is open on a particular day and only then reading the value
+        of when it is open or we are storing the value closed in the variable and logging information into console accordingly.
+      */
+
+      /* OPTIONAL CHAINING FOR METHODS
+         We can also use optional chaining to check if a method exists and then call the method. let's use optional chaining
+         for the object above.
+      */
+      openingHours1.openHours?.(
+        "Mon"
+      ); /* O/P ===> The establishment is open on Mon */
+
+      /*Now, Let's assume we try to access a method that is not present in the object*/
+      console.log(openingHours1.closeHours?.("Tue"));
+      /* Now, this will return undefined rather than throwing an error */
+
+      /* OPTIONAL CHAINING ON ARRAYS */
+      const array = [
+        {
+          name: "hello",
+          email: "hello@email.com",
+        },
+      ];
+
+      console.log(array[0]?.name ?? "Property not present");
+      console.log(array[1]?.name ?? "Property not present");
+
+      /* Here, we are essentially checking if the name property exists and only then logging the value into console. if we have to 
+         perform the same operation in a tradional way then we have to do the following
+      */
+      if (array.length > 0) {
+        console.log(array[0].name);
+      } else {
+        console.log("Property not present");
+      }
+      /* As we notice here that this is a long and tedious process*/
+    </script>
+  </body>
+</html>

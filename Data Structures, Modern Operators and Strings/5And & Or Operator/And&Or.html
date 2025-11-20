@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANDOR</title>
+  </head>
+  <body>
+    <script>
+      // Logical OR operator
+      console.log("hello" || "World" || 23);
+      console.log(null || undefined || 0 || "Hello");
+
+      // Logical OR instead of Ternary operator
+      let guests = 0;
+
+      let guest2 = guests ? guests : 10;
+
+      let guest3 = guests || 10;
+
+      console.log(guest2, guest3);
+
+      // When 0 is used we get an issue. We can correct this using nullish coalescing operator.
+
+      let guestsNew = 0;
+
+      let guest33 = guests ?? 10;
+
+      console.log(guest33);
+
+      // Logical AND operator
+
+      console.log(0 && "Hello" && null);
+      console.log(1 && "hello" && 23);
+
+      // We can use logical operator when we want to check the existence of the first method.
+    </script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const restaurant1 = {
+        name: "Classico Italiano",
+        location: "Via Angelo Tavanti 23, Firenze, Italy",
+        categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+        starterMenu: [
+          "Focaccia",
+          "Bruschetta",
+          "Garlic Bread",
+          "Caprese Salad",
+        ],
+        mainMenu: ["Pizza", "Pasta", "Risotto"],
+        openingHours: {
+          Mon: {
+            open: 11,
+            close: 23,
+          },
+          Tue: {
+            open: 12,
+            close: 24,
+          },
+          Fri: {
+            open: 20,
+            close: 30,
+          },
+        },
+      };
+
+      // Long and tedious way of adding an array into new array
+      const longarr = [9, 9, 7];
+      const longarrNew = [3, 5, longarr[0], longarr[1], longarr[2]];
+      console.log(longarrNew);
+
+      // spread operator
+      const arr = [9, 8, 7];
+      const newArr = [1, 2, ...arr];
+      console.log(newArr);
+
+      // adding a new element to the mainmenu
+      const newMainMenu = [...restaurant1.mainMenu, "Gnocci"];
+      console.log(newMainMenu);
+
+      // Creating a shallow copy of the mainmenu
+
+      const mainMenuCopy = [...restaurant1.mainMenu];
+      console.log(mainMenuCopy);
+
+      // Mergin two arrays
+      const arr1 = [1, 2, 3];
+      const arr2 = [4, 5, 6];
+      const arr3 = [...arr1, ...arr2];
+      console.log(arr3);
+
+      // Using spread operator to pass values to a function.
+      const arr5 = [3, 4, 5];
+
+      function sum(x, y, z) {
+        return x + y + z;
+      }
+
+      console.log(sum(...arr5));
+
+      // Using spread operator to unpack values and pass it into a function.
+      function orderPasta(ing1, ing2, ing3) {
+        console.log(
+          `Your delicious pizza is made from ${ing1}, ${ing2} & ${ing3}`
+        );
+      }
+
+      const ingredients = ["mushroom", "milk", "bread"];
+      console.log(orderPasta(ingredients[0], ingredients[1], ingredients[2]));
+      console.log(orderPasta(...ingredients));
+
+      // Spread operator using objects
+      const obj = {
+        a: 10,
+        b: 20,
+        c: 30,
+      };
+      const newObj = { ...obj, e: 40, f: 50 };
+      console.log(newObj);
+
+      // Creating shallow copies
+      const objCopy = { ...obj };
+      objCopy.a = 30;
+      console.log(obj);
+      console.log(objCopy);
+    </script>
+  </body>
+</html>

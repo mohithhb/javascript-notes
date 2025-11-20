@@ -1,0 +1,90 @@
+Array Destructuring
+
+Destructuring is an ES6 feature and it's basically of unpacking values from an array or object into separate variables. So in other words
+Destructuring is to break a complex data structure down to a simple data structure like a variable.
+
+1. How to destructure array elements traditionally?
+A. Let's say we have this array as shown below.
+    let arr = [2,3,4]
+    So we generally unpack single values and map it to their respective variables, i.e
+      let a = arr[0]
+      let b = arr[1]
+      let c = arr[2]
+
+    This is a long and tedious process and instead of this we make use of destructuring assignment to unpack the array values
+      let [x,y,z] = arr;
+
+    Now, Although the statment on the left looks like an array it is not. JS will instantly know that we are using a destructuring statment
+    once we use that statement on the left. 
+
+    Note : Always remember to use the const keyword while doing destructuring.
+
+2. Given the data below unpack the first two values under the categories array.
+
+const restaurant = {
+  name: 'Classico Italiano',
+  location: 'Via Angelo Tavanti 23, Firenze, Italy',
+  categories: ['Italian', 'Pizzeria', 'Vegetarian', 'Organic'],
+  starterMenu: ['Focaccia', 'Bruschetta', 'Garlic Bread', 'Caprese Salad'],
+  mainMenu: ['Pizza', 'Pasta', 'Risotto'],
+}
+
+A. const [first,second] = restaurant.categories;
+
+3. Skip the second element and unpack the first and third element from the categories array while keeping the variables name same.
+A. const [first,,second] = restaurant.categories;
+   O/P ===> Italian & Vegetarian
+
+   Note : Rather than creating new variables for skipping the element in between we just leave a hole there.
+
+4. How to switch variables?
+A. Let's assume the owner of this restaurant has changed the primary and the secondary categories. How should one switch between the two?
+    Traditional Way :
+      const temp = main;
+      main = secondary;
+      secondary = temp;
+
+    Destructuring Way :
+      [main,secondary] = [secondary,main];
+
+5. How to destructure values from a function that returns values in an array?
+A. Let's assume there is a method as shown below.
+    const restaurant = {
+      name: 'Classico Italiano',
+      location: 'Via Angelo Tavanti 23, Firenze, Italy',
+      categories: ['Italian', 'Pizzeria', 'Vegetarian', 'Organic'],
+      starterMenu: ['Focaccia', 'Bruschetta', 'Garlic Bread', 'Caprese Salad'],
+      mainMenu: ['Pizza', 'Pasta', 'Risotto'],
+
+      order:function(starterIndex,mainIndex){
+        return [this.starterMenu[starterIndex],this.mainMenu[mainIndex]];
+      }
+    }
+
+    let [mainOrder, SecondaryOrder] = restaurant1.order(2, 0);
+      console.log(mainOrder, SecondaryOrder); // Garlic Bread, Pizza
+    
+    Here we are able to destructure values from the function that returns the array value.
+
+6. How to destructure from Nested Arrays?
+A. We do destructuring inside of Destructuring. It goes like this.
+      Let nested = [2,3,[5,6]];
+
+      const [i,j,[k,l]] = nested;
+      console.log(i,j,k,l) // 2 3 5 6 
+
+7. What should one do when we don't know the length of the array that we are destructuring?
+A. We can set default values to the variables that we are destructuring. Let's take an example below.
+      const [p,q,r] = [8,9]
+
+      Now, When we console p,q & r we get the following output
+      8 9 undefined.
+
+      In order to avoid this problem we can set default values to the variables as follows.
+
+      const [p=1,q=1,r=1] = [8,9]
+
+      Now, When we console p,q & r we get the following.
+      8,9,1
+
+      This is very useful while reading data from APIs as we don't the length of the array in prior.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>immediately Invoked function expressions</title>
+  </head>
+  <body>
+    <script>
+      /* Immediately Invoked Function expressions */
+      /* Sometimes in JS we need functions that is only executed once and it should never be executed again. There are some applications
+         for these kind of functions.
+      */
+      /* Let's take an example of the function below */
+      function runOnce() {
+        console.log("This function will only run once");
+      }
+
+      runOnce();
+      /* But if we notice the function above we notice that we can definitely call this function to run again. So this is not what
+         We need but a function that is only executed once.
+      */
+      //   /* We follow this pattern below to write such function */
+      //   function(){
+      //     console.log('This function will only run once');
+      //   }
+      /* if we try to write function like the one above JS will immediately throw an error telling us that there is no provision
+         to write functions like this. So we basically need to trick JS into thinking this is a function expression. We do so by doing
+         this.
+      */
+      (function () {
+        console.log("This function will run only once");
+      })();
+      /* Now if we notice that since this function doesn't have a name we can only call this function once. The same can be imple-
+         mented for arrow function as well.
+      */
+      (() => console.log("This arrow function will only run once"))();
+
+      /* Why is this pattern actually Needed ? */
+      /* In order to keep data private and perform data encapsulation we make use IIFE. Since functions create scopes it is a good
+         tool to hide variables.
+
+         But with the advent of let and var in ES6. IIFE is not that used anymore.
+      */
+    </script>
+  </body>
+</html>

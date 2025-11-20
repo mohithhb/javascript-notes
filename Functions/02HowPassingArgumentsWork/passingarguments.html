@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passing Arguments</title>
+  </head>
+  <body>
+    <script>
+      /* The way primitive and reference values work is very different in the context of the functions */
+      /* Let's take an example of check-in function */
+
+      const flight = "LH123";
+      const jonas = {
+        name: "Jonas Hello",
+        passport: 2322121212,
+      };
+
+      const checkIn = function (flightNum, passenger) {
+        flightNum = "LH999";
+        passenger.name = "Mr. " + passenger.name;
+
+        if (passenger.passport == 2322121212) {
+          //alert("Checked in");
+        } else {
+          //alert("Wrong Passport");
+        }
+      };
+
+      checkIn(flight, passenger);
+      console.log(flight); // LH123
+      console.log(passenger); // {name: 'Mr. Jonas Hello', passport: 2322121212}
+      /* Here, we notice that the value of the variable flight is intact and this is because the variable is of a primitive type.
+         Whenever we pass a primitive variable we are just passing a copy of the variable. This 'flighNum' parameter in the function
+         call will contain a copy and not the original value.
+      */
+      /* When we pass an object as an argument what we are essentially doing is passing a reference to that object in the 
+         memory heap. This is similar to 
+         const passengers = Jonas;
+         now both passenger and Jonas point to the same location in the memory heap.
+
+         Since we are manipulating the passenger name in the function it is like manipulating the Jonas object. Once again because
+         they both are the same object in the memory heap.
+
+         In summary, Passing a primitive type to the function is same as creating a copy outside the function
+
+         const flightNum = flight;
+         
+         And passing an object is passing a reference to the object. So basically whatever we change in the copy will also change in the
+         original.
+
+         Due to this behavior of objects when passed to a function we need to extra careful when we're dealing with them in functions.
+
+         In JS we only pass by value and not by reference. JS does not have a provision to pass by value.
+      */
+    </script>
+  </body>
+</html>

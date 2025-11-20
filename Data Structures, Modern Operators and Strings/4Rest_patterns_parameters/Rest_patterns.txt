@@ -1,0 +1,89 @@
+Rest patterns & parameter exactly looks like the spread operator with three dots but exactly the opposite of spread operator. 
+
+- Spread operator is used unpack an array into it's individual elements. While rest operator is used to pack
+  multiple elements into an array.
+
+- Rest operator is used to collect multiple elements and condense them into an array. Spread operator is used to unpack an array
+  while rest is used to pack elements into an array.
+
+- Whenever we use three dots on the right side of the assignment operator JS considers this as a spread operator.
+    const arr = [1,2,...[3,4]];
+  When we use three dots on the left side of the assignment operator then we consider this as the rest operator.
+    const [a,b,...others] = [1,2,3,4,5]
+  If we notice here what rest operator is essentially doing here is that it's packing all the elements on the right into an array.
+    console.log(a,b,others)  ====> 1,2 & [3,4,5]
+
+- The rest pattern should always be at the last because only then JS will know till where it has to collect the "rest" of elements.
+
+- Also, for the same reason there can only be one rest pattern in the destructuring assignment.
+
+Rest operator for Objects.
+
+- Whenever we use rest pattern for objects the remaining elememts will be collected into a new object rather than a new array.
+
+    openingHours: {
+            Mon: {
+                open: 11,
+                close: 23,
+            },
+            Tue: {
+                open: 12,
+                close: 24,
+            },
+            Fri: {
+                open: 20,
+                close: 30,
+            },
+    }
+
+    Now, let's assume there is a requirement to just get the timings for friday. Then we can use the rest operator as follows.
+        const {fri,...weekdays} = openingHours;
+        console.log(weekdays) =====> {Tue: {
+                open: 12,
+                close: 24,
+            },Mon: {
+                open: 11,
+                close: 23,
+            }}
+
+Rest operators in Fuctions
+
+- In spread operator we basically collected unpacked an array into it's individual elememts.
+    ex : function sum(a,b,c){
+            console.log(a,b,c)
+        }
+
+- Let's assume there is a requirement to add all the numbers that is entered into a function. The number of arguments are arbitrary.
+      Ex : add(2,3)
+           add(3,4,5,6,7)
+           add(4,5,3,12,121,1212,111)
+  If we notice here that the number of arguments is arbitrary and the best way to handle this is by using rest pattern.
+      function add(...addElements){
+        let sum = 0;
+        for(let i=0;i<addElements.length;i++){
+            sum = sum + addElements[i];
+        }
+        console.log(sum);
+      }
+
+      Note : The parameters added to the function are called as rest parameters.
+  Let's assume we have an array as shown below and we want to pass that into the add function to get the sum. 
+    let b = [23,5,6]
+    add(...b);
+
+  Here we can notice that we spread individual elememts of the array b and passed into the function inturn once the function is called 
+  all the elememts are again packed into an array and then the sum is logged into the console.
+
+  Therefore, we can notice that spread operator is opposite to what the rest pattern is.
+
+- We can also use rest parameters to collect all the ununsed parameters in a function.
+    function orderPizza(mainIngredient,...otherIngridients){
+        console.log(mainIngredient,otherIngridients);
+    }
+
+    orderPizza('Mushroom','cheese','spinach')   =====> Muhsroom & [cheese,spinach]
+    orderPizza('Olives');                       =====> Olives & []
+
+- Spread operator is used where we generally use values separated by commas.
+- Rest pattern is used where we otherwise write variable names separated by commas.
+

@@ -1,0 +1,68 @@
+Spread operator
+
+Spread operator is used to expand an iterable into it's individual elements.
+
+Let's assume we have an array called arr as shown below.
+    arr = [9,8,7]
+Now if there's a requirement to create a new array including the values of arr then we can follow multiple approaches.
+    First, we can add the elements of the arr manually.
+        newArr = [1,2,arr[0],arr[1],arr[2]]
+This is a long and tedious process. So, rather than doing we can either put the whole arr into the last index.
+        newArr = [1,2,arr]
+But this approach won't add individual elements of the array rather it adds the entire array. So in order to fix this ES6 provides us
+with the spread operator which basically expands an iterable into individual elements.
+        newArr = [1,2,...arr]
+Once we do this, the o/p is as follows =====> [1,2,9,8,7]
+
+1. Spread operator is very simiar to destructuring because it also helps us get elements out of the array. The big difference is that 
+   spread operator takes all the elements from the array and doesn't create new variables and as a consequence we can only use it in 
+   places where we would otherwise write values separated by commas.
+
+2. Two important use cases of spread operator in arrays is to create shallow copies of arrays and to merge two arrays.
+
+3. Spread operator works on all iterables like arrays, maps, strings and sets. Not Objects.
+
+4. Incase there are a lot of arguments to be passed into a function even then we could make use of the spread operator and add it.
+    let's assume we have a sum function.
+    function sum(x, y, z) {
+        return x + y + z;
+    }
+    This function takes in three elements and returns the sum of all of them. Now if we have an array with all three elements then 
+    rather than passing individual elements we can use the spread operator and pass all the elements at once.
+        ===> sum(...arr)  -----> 24
+
+5. We can also use spread operator on strings since strings are iterable. Let's say we have a string as follows.
+    const newStr = "Hello"
+    we could do the following.
+        const newStrArr = [...newStr];   ----> o/p -> ["H","e","l","l","o"]
+    What we essentially did here is that we took the string and unpacked it into individual elements.
+
+6. We cannot use spread operator in a template literal like this `${newStr}` because JS is not expecting a comma separated value here.
+
+7. We can write a function that accepts multiple arguments and let us use spread operator to pass those arguments.
+    function orderPasta(ing1,ing2,ing3){
+        console.log(`Your delicious pizza is made from ${ing1}, ${ing2} & ${ing3}`);
+    }
+    Here, the function above is accepting three arguments. In a traditional way we have to pass the individual array elements.
+        const ingredients = ["mushroom","milk","bread"]
+        console.log(orderPasta(ingredients[0],ingredients[1],ingredients[2]))
+    This is a very tedious and a time consuming process and if there are more elememts then it's difficult to pass all arguments individually.
+    In order to solve this issue we can make use of the spread operator.
+        console.log(orderPasta(...ingredients));
+    Essentially, spread operator will unpack single values and pass it into the function.
+
+8. From ES2018 The spread operator can also be used on Objects.
+    const obj = {
+        a:10,
+        b:20,
+        c:30
+    }
+    We can create a new obj by spreading the obj along with new properties.
+        const newObj = {e:40,...obj,f:50}
+    Here, we notice that we don't have to maintain the order.
+
+9. We can also make shallow copies using the spread operator.
+    const objCopy = {...obj}
+    objCopy.a = 30;
+    console.log(obj);
+    console.log(objCopy);

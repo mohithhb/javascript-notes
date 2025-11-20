@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Back Functions</title>
+  </head>
+  <body>
+    <script>
+      /* Functions accepting other functions as input */
+
+      /* Let's create two functions that will transform any given string */
+      const oneWord = function (str) {
+        return str.replace(/ /g, "").toLowerCase();
+      };
+
+      const upperFirstWord = function (str) {
+        const [first, ...otherWords] = str.split(" ");
+        return [first.toUpperCase(), ...otherWords].join(" ");
+      };
+
+      /* Now, let us define an higher order function */
+      const transformer = function (str, fn) {
+        console.log(`Original String ${str}`);
+        console.log(`Transformed String ${fn(str)}`);
+
+        console.log(`Transformed by : ${fn.name}`); // Since functions have methods and properties we can call. here we are calling
+        // name property.
+      };
+
+      transformer("Javascript is the best", upperFirstWord);
+      transformer("Javascript is the best", oneWord);
+
+      /* Here, the upperFirstWord is a callback function that we are calling on the string. Basically we are passing function 
+         into another function here.
+      */
+      /* This is the same idea behind passing functions into addEventListeners as well */
+      const hi = () => console.log("Hey There");
+
+      document.body.addEventListener("click", hi);
+
+      /* Callback functions are used all the time in JS */
+      /* Advantages of using callback functions */
+      /*
+        1. It makes it easy to split up the code into more reusable and interconnected parts. Like the transform example above
+           We have separate function for different functionality.
+        2. Callback function allows us to create abstraction. What really this means is we hide the detail of some code implementation
+           because we don't really care about all that detail. This allows us to think of problems in a more abstract level.
+           
+           In the example above the transform function does not care how the string is transformed. It only aims to transform a string
+           and doesn't care how it should do it.
+
+           Rather than writing the upperFirstWord and oneWord logic in the transform function we have abstracted it to a different function.
+      */
+    </script>
+  </body>
+</html>

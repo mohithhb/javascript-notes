@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sets</title>
+  </head>
+  <body>
+    <script>
+      /*
+            The only two data structures that were present in JS were arrays and objects before ES6 and in ES6 sets and maps were 
+            introduced.
+
+            Sets is a collection of unique values. So that it means sets can never have duplicates. 
+
+            Let's go ahead and create a set now.
+        */
+
+      const orderSet = new Set([
+        "pizza",
+        "pasta",
+        "rissoto",
+        "pasta",
+        "pizza",
+        "rissoto",
+        "bruscheta",
+      ]);
+
+      console.log(orderSet);
+
+      /*
+        Once we create a set we should always pass a iterable and the most commonly used iterable is an array. Once we log this into 
+        an array this is output that we get.
+            set(4) {"pizza","pasta","rissoto","bruscheta"}
+        Here we notice that we have only got the unique values logged into the console.
+
+        1. We can also see that set is also similar to array. It's just a group of values grouped together into a set. 
+        2. Just like arrays sets are also iterables.
+        3. They are very different from an array
+            3.1 Elements of the set are unique
+            3.2 Order of the elements does not matter.
+        
+        Since strings are also iterables we can pass strings into sets.
+      */
+
+      console.log(new Set("Hello"));
+
+      /* How to work with sets? */
+      /*
+        1. How to get the size of a set?
+        A. orderSet.size
+
+        2. How to check if an element is present in the Set?
+        A. orderSet.has('Bread');
+           orderSet.has('Pizza');
+        
+           Note : This is similar to includes method in an array.
+
+        3. How to add elements into a set?
+        A. orderSet.add('BreadSticks');
+        
+        4. How to delete elements from a set?
+        A. orderSet.delete('Rissoto');
+
+        5. How do we retrieve elements out of a set?
+        A. Since there is no index and all the values stored are unique there is actually no point retrieving data out of sets.
+           Since sets only store unique values we can use it to check if a certain element is present in the set or not.
+           If we want to store and retrieve data in order then we can make use of arrays.
+        
+        6. How to delete all the elements in a set?
+        A. orderSet.clear()  ===> This will delete all the elements in a set.
+
+        7. Since sets are also an iterable. We can loop over them.
+
+        for(const order of orderSets){
+            console.log(order)
+        }
+
+        8. The main use case of sets is to remove duplicate values of arrays.
+            Let's assume we have the array below that is all the positions in our restaurant
+            const staff = ['Waiter','Chef','Waiter','Manager','Chef','Waiter']
+            Now, we can notice that there are some duplicate entries in the array and we need to get only the unique entries
+      */
+      const staff = ["Waiter", "Chef", "Waiter", "Manager", "Chef", "Waiter"];
+      const uniqueStaff = new Set(staff);
+      console.log(uniqueStaff);
+      /* Now let's assume we need to convert this set into an array. Conversion of set into an array is 
+         actually very straighforward and easy/.
+         We can convert the set into an array using the spread operator since set is also an iterable.
+      */
+      const uniqueStaffNew = [...new Set(staff)];
+      console.log(uniqueStaffNew);
+      /* Now, If there is a requirement to know the number of positions in the restaurant then we can make use of the size property */
+      console.log(uniqueStaff.size);
+      /* Now, let's assume we need to count the unique letters that's present in a string then we can pass that to a set as well and use
+         the size property on it.
+      */
+      console.log(new Set("Jonas").size);
+
+      /* Whenever we have to store and manipulate data it is always better to use arrays rather than storing arrays. */
+    </script>
+  </body>
+</html>

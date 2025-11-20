@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sets</title>
+  </head>
+  <body>
+    <script>
+      /*
+            In ES2025 Sets got 7 new methods which made them much more useful.
+        */
+      const italianFoods = new Set([
+        "pasta",
+        "gnocchi",
+        "tomatoes",
+        "olive oil",
+        "garlic",
+        "basil",
+      ]);
+
+      const mexicanFoods = new Set([
+        "tortillas",
+        "beans",
+        "rice",
+        "tomatoes",
+        "avocado",
+        "garlic",
+      ]);
+
+      /* Let's assume there is a requirement to find the common items between the two sets mentioned above. Then we can use the
+         newly introduced method called as intersection which basically finds out the common elements between two sets.
+      */
+      const commonFoods = italianFoods.intersection(mexicanFoods);
+      console.log(commonFoods);
+      /*  Now, if there is a requirement to convert this into an array then we can simply employ the spread operator to convert the
+          set into an array. The intersection method is extremely useful since we can convert arrays into a set and post finding out
+          the common elements we can convert it back into arrays.
+      */
+      console.log([...commonFoods]);
+      /* UNION OF SETS */
+      /* Let's assume there is a requirement to get all the elements of both the sets together then we make use of the union method.
+         This will get us all the unique elements of both the sets.
+      */
+      const mexicanItalianFusion = mexicanFoods.union(italianFoods);
+      console.log(mexicanItalianFusion);
+      /* If we notice here we won't get any repeated elements since we are using sets. There is also another way to achieve union 
+         between sets and we do so as shown below.
+      */
+      const mexicanItalianFusionArray = [...italianFoods, ...mexicanFoods];
+      console.log(new Set(mexicanItalianFusionArray));
+      /* We can again convert this back to an array by making use of the spread operator */
+      console.log([...new Set(mexicanItalianFusionArray)]);
+      /* DIFFERENCE METHOD */
+      /* Let's assume there is a requirement to find the difference between two sets then we make use of the difference method. Here
+         the order in which we specify the sets matter. 
+         What essentially this method will do is to give us all the unique elements that is present in a set excluding the common elements
+         that's present.
+      */
+      const mexicanOnly = mexicanFoods.difference(italianFoods);
+      console.log(mexicanOnly);
+      const italianOnly = italianFoods.difference(mexicanFoods);
+      console.log(italianOnly);
+      /* Symmetric Difference */
+      /* This method helps us get the unique elements of either sets i.e elements which are common to both the sets are excluded */
+      const mexicanItalian = mexicanFoods.symmetricDifference(italianFoods);
+      console.log(mexicanItalian);
+      /* What if there is a requirement to check if one set is completely different from another set */
+      /* In such case we make use of disjoint operation that will help us check if one set is completely different from an another */
+      console.log(mexicanFoods.is);
+    </script>
+  </body>
+</html>

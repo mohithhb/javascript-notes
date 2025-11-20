@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For-of-Array</title>
+  </head>
+  <body>
+    <script>
+      const a = ["item1", "item2", "item3", "item4", "item5", "item6", "item7"];
+      for (let i = 0; i < a.length; i++) {
+        console.log(a[i]);
+      }
+
+      for (const item of a) {
+        console.log(item);
+      }
+
+      for (const item of a.entries()) {
+        console.log(item);
+      }
+
+      for (const [i, el] of a.entries()) {
+        console.log(`${i + 1} : ${el}`);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strings 3</title>
+  </head>
+  <body>
+    <h1>Working With Strings - 3</h1>
+    <script>
+      /* SPLIT METHOD */
+      /* One of the most powerful methods on strings. It will basically split the string into multiple parts based on a divider
+         string.
+         Let's consider the sentence below and add split method on the string specified below.
+      */
+      const stringToBeSplit = "A&Very&Good&String";
+      console.log(stringToBeSplit.split("&"));
+      /* We can also directly run the split method on the string itself */
+      console.log("HeLLo World".split(" "));
+      /* We can include the power of destructuring to store the results of the strings */
+      const [firstWord, lastWord] = "Hello World".split(" ");
+      console.log(firstWord, lastWord);
+
+      /* JOIN METHOD */
+      /* It is use to convert the entries in an array to a string. We will have to specify a divider string here as well */
+      const fullSentence = ["Say", firstWord, lastWord].join(" ");
+      console.log(fullSentence);
+
+      /* Example of Using Split and Join Method */
+      const capitalizeName = function (name) {
+        const names = name.split(" ");
+        const namesUpper = [];
+
+        for (const n of names) {
+          namesUpper.push(n.replace(n[0], n[0].toUpperCase()));
+        }
+
+        console.log(namesUpper.join(" "));
+      };
+
+      capitalizeName("mahendra singh dhoni");
+      capitalizeName("virat kohli");
+
+      /* PADDING A STRING */
+      /* Padding a string basically means adding characters to string until the string has a certain number of strings */
+    </script>
+  </body>
+</html>
